@@ -12,6 +12,10 @@ DOMAIN-SUFFIX,launchdarkly.com,AI
 DOMAIN-SUFFIX,diabrowser.engineering,AI
 DOMAIN,chromewebstore.google.com,AI
 
+# 代理组 Proxies
+DOMAIN,nxonearth.com,Proxies
+
+
 # Twitter
 DOMAIN-SUFFIX,x.com,AI
 DOMAIN-SUFFIX,twimg.com,AI
