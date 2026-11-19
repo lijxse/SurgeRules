@@ -13,8 +13,8 @@ DOMAIN-SUFFIX,diabrowser.engineering,AI
 DOMAIN,chromewebstore.google.com,AI
 
 # 代理组 Proxies
-DOMAIN,nxonearth.com,Proxies
-DOMAIN,nexitally.net,Proxies
+DOMAIN-SUFFIX,nxonearth.com,Proxies
+DOMAIN-SUFFIX,nexitally.net,Proxies
 
 
 # Twitter
