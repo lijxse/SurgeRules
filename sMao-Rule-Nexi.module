@@ -34,6 +34,8 @@ PROCESS-NAME,Heptabase Helper,AI
 PROCESS-NAME,Heptabase,AI
 PROCESS-NAME,Typeless Helper,AI
 PROCESS-NAME,Claude Helper,AI
+PROCESS-NAME,Spotify Helper,AI
+
 
 RULE-SET,https://raw.githubusercontent.com/ddranic/ios-proxy-rules/main/geosite/surge/spotify.list,AI
 
