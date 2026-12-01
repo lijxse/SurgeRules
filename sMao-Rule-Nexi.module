@@ -5,8 +5,10 @@
 DOMAIN,notebooklm.google,AI
 DOMAIN,api.openrouter.ai,AI
 DOMAIN,openrouter.ai,AI
-DOMAIN,console.anthropic.com,AI
-DOMAIN,console.anthropic.com,AI
+DOMAIN-SUFFIX,anthropic.com,AI
+DOMAIN-SUFFIX,claude.ai,AI
+DOMAIN-SUFFIX,claude.com,AI
+DOMAIN-SUFFIX,claudeusercontent.com,AI
 DOMAIN,api.segment.io,AI
 DOMAIN-SUFFIX,launchdarkly.com,AI
 DOMAIN-SUFFIX,diabrowser.engineering,AI
