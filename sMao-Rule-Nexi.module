@@ -2,79 +2,47 @@
 #!desc=草帽个人使用的规则集，都是订阅链接没有覆盖到的规则，Surge 专用。
 
 [Rule]
-DOMAIN,notebooklm.google,AI
-DOMAIN,api.openrouter.ai,AI
-DOMAIN,openrouter.ai,AI
+
+# AI组
+
 DOMAIN-SUFFIX,anthropic.com,AI
 DOMAIN-SUFFIX,claude.ai,AI
 DOMAIN-SUFFIX,claude.com,AI
 DOMAIN-SUFFIX,claudeusercontent.com,AI
-DOMAIN,api.segment.io,AI
-DOMAIN-SUFFIX,launchdarkly.com,AI
-DOMAIN-SUFFIX,diabrowser.engineering,AI
-DOMAIN,chromewebstore.google.com,AI
+PROCESS-NAME,Claude Helper,AI
 
-# 代理组 Proxies
-DOMAIN-SUFFIX,nxonearth.com,Proxies
-DOMAIN-SUFFIX,nexitally.net,Proxies
-
-
-# Twitter
-DOMAIN-SUFFIX,x.com,AI
-DOMAIN-SUFFIX,twimg.com,AI
-DOMAIN-SUFFIX,twitter.com,AI
-
-# Google NotebookLM
 DOMAIN-SUFFIX,notebooklm.google,AI
 DOMAIN-SUFFIX,notebooklm.google.com,AI
 
-# 客户端
-PROCESS-NAME,Figma Helper,AI
-PROCESS-NAME,Heptabase Helper,AI
-PROCESS-NAME,Heptabase,AI
+DOMAIN,openrouter.ai,AI
+DOMAIN,api.openrouter.ai,AI
+
+DOMAIN-SUFFIX,diabrowser.engineering,AI
+
 PROCESS-NAME,Typeless Helper,AI
-PROCESS-NAME,Claude Helper,AI
+
+# 美国节点
+
+DOMAIN-SUFFIX,google.com,AI
+
+DOMAIN-SUFFIX,nexitally.net,AI
+DOMAIN-SUFFIX,nxonearth.com,AI
+
+DOMAIN-SUFFIX,x.com,AI
+DOMAIN-SUFFIX,twitter.com,AI
+DOMAIN-SUFFIX,twimg.com,AI
+
+PROCESS-NAME,Figma Helper,AI
+
+PROCESS-NAME,Heptabase,AI
+PROCESS-NAME,Heptabase Helper,AI
+
+DOMAIN,api.segment.io,AI
+
+DOMAIN-SUFFIX,launchdarkly.com,AI
+
 PROCESS-NAME,Spotify Helper,AI
-
-
 RULE-SET,https://raw.githubusercontent.com/ddranic/ios-proxy-rules/main/geosite/surge/spotify.list,AI
 
-
-# ============================================================
-# Surge / 类 Surge 代理规则精简速查
-# 基本格式：规则类型,匹配内容,策略名
-# 策略名示例：AI / Proxies / DIRECT / REJECT
-# ============================================================
-
-
-# DOMAIN
-# 精确匹配一个完整域名，只匹配这个域名本身，不包含它的子域名。
-# 示例：DOMAIN,chromewebstore.google.com,AI
-
-
-# DOMAIN-SUFFIX
-# 匹配某个域名及其所有子域名，最常用，适合给一整个网站或服务分流。
-# 示例：DOMAIN-SUFFIX,notebooklm.google.com,AI
-
-
-# DOMAIN-KEYWORD
-# 只要域名里包含指定关键词就匹配，写起来方便，但容易误伤，建议少量使用。
-# 示例：DOMAIN-KEYWORD,openai,AI
-
-
-# PROCESS-NAME
-# 按软件或进程名分流，适合让某个客户端整体走指定代理；也可以写 App 路径来更精确匹配。
-# 示例：PROCESS-NAME,Figma Helper,Proxies
-# 示例：PROCESS-NAME,Heptabase,Proxies
-# 示例：PROCESS-NAME,/Applications/ChatGPT.app/,AI
-
-
-# RULE-SET
-# 引用一整份外部规则文件；主配置里写策略名，外部文件里只写规则本身，不写策略名。
-# 示例：RULE-SET,https://example.com/ai.list,AI
-
-# ai.list 文件里面可以这样写：
-# DOMAIN-SUFFIX,anthropic.com
-# DOMAIN,claude.ai
-# DOMAIN,notebooklm.google.com
-# DOMAIN-KEYWORD,notebooklm
+DOMAIN-SUFFIX,note.com,AI
+DOMAIN-SUFFIX,st-note.com,AI
