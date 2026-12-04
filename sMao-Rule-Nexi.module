@@ -41,8 +41,8 @@ DOMAIN,api.segment.io,AI
 
 DOMAIN-SUFFIX,launchdarkly.com,AI
 
-PROCESS-NAME,Spotify Helper,AI
-RULE-SET,https://raw.githubusercontent.com/ddranic/ios-proxy-rules/main/geosite/surge/spotify.list,AI
+PROCESS-NAME,Spotify Helper,🇮🇳 India 01
+RULE-SET,https://raw.githubusercontent.com/ddranic/ios-proxy-rules/main/geosite/surge/spotify.list,🇮🇳 India 01
 
 DOMAIN-SUFFIX,note.com,AI
 DOMAIN-SUFFIX,st-note.com,AI
