@@ -1,9 +1,23 @@
 #!name=sMao · 菜鸟 · 仅开屏
-#!desc=仅过滤带明确开屏标记的素材，保留设置页资源。需 HTTPS 解密和 jq。
-#!version=1.0.1
+#!desc=1.1.0 过滤开屏列表、FlyAd 及特定图片和视频下载。需 MITM 和重写，已缓存的素材可能仍会显示。
+#!version=1.1.0
+
+[Rule]
+# 仅在菜鸟广告网关尝试回落到 TCP，避免漏掉未被识别为 QUIC 的 UDP 流量。
+AND,((DOMAIN,netflow-mtop.cainiao.com,extended-matching),(DEST-PORT,443),(PROTOCOL,UDP)),REJECT
+
+# 共享素材主机同时校验菜鸟 User-Agent、路径和文件类型。
+AND,((URL-REGEX,"^https://a1\.alibabausercontent\.com(?::443)?/prod/feupload/user/7clgu/[\w-]+\.mp4(?:_\.mp4)?(?:\?|$)"),(OR,((USER-AGENT,Cainiao4iPhone/*),(USER-AGENT,*com.cainiao.cnwireless*)))),REJECT
+AND,((URL-REGEX,"^https://ossgw\.alicdn\.com(?::443)?/creatives-assets/prod/feupload/user/7clgu/[\w-]+\.(?:jpe?g|png|webp)(?:\?|$)"),(OR,((USER-AGENT,Cainiao4iPhone/*),(USER-AGENT,*com.cainiao.cnwireless*)))),REJECT
+AND,((URL-REGEX,"^https://p3-sign\.douyinpic\.com(?::443)?/tos-cn-p-0051(?:-ce)?/[\w-]+~tplv-noop\.image(?:\?|$)"),(OR,((USER-AGENT,Cainiao4iPhone/*),(USER-AGENT,*com.cainiao.cnwireless*)))),REJECT
+
+[Map Local]
+# 只处理菜鸟自身网关的 FlyAd，不处理淘宝网关或其他 adx 请求。
+^https://cn-acs\.m\.cainiao\.com(?::443)?/gw/mtop\.cainiao\.adx\.flyad\.getad\.cn(?:/[0-9]+(?:\.[0-9]+)*)?/?(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Body Rewrite]
-http-response-jq ^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.(?:nbnetflow\.)?ads(?:\.(?:show|batch\.show\.v2)\.cn)?(?:/[0-9]+(?:\.[0-9]+)*)?/?(?:\?|$) 'def splash: ((.materialContentMapper.adProperties.splashAdCategory? | strings | test("[^[:space:]]")) // false) and ((.materialId | tostring) != "39017") and ((.pitId | tostring) != "1329"); . as $root | if (try ((.data.result | type) == "array" and (.success != false) and (.isSuccess != false) and (.code == null or (.code | tostring) == "0" or (.code | tostring) == "200") and (.ret == null or ((.ret | type) == "array" and all(.ret[]; startswith("SUCCESS::"))))) catch false) then (try (.data.result |= map(select((try splash catch false) | not))) catch .) else . end | select(. != $root)'
+# 保留原来的逐项过滤，设置页、无开屏标记的条目和错误响应不动。
+http-response-jq ^https://(?:netflow-mtop|cn-acs\.m)\.cainiao\.com(?::443)?/gw/mtop\.cainiao\.guoguo\.(?:nbnetflow\.)?ads(?:\.(?:show|batch\.show\.v2)\.cn)?(?:/[0-9]+(?:\.[0-9]+)*)?/?(?:\?|$) 'def splash: ((.materialContentMapper.adProperties.splashAdCategory? | strings | test("[^[:space:]]")) // false) and ((.materialId | tostring) != "39017") and ((.pitId | tostring) != "1329"); . as $root | if (try ((.data.result | type) == "array" and (.success != false) and (.isSuccess != false) and (.code == null or (.code | tostring) == "0" or (.code | tostring) == "200") and (.ret == null or ((.ret | type) == "array" and all(.ret[]; startswith("SUCCESS::"))))) catch false) then (try (.data.result |= map(select((try splash catch false) | not))) catch .) else . end | select(. != $root)'
 
 [MITM]
-hostname = %APPEND% netflow-mtop.cainiao.com
+hostname = %APPEND% netflow-mtop.cainiao.com, cn-acs.m.cainiao.com, a1.alibabausercontent.com, ossgw.alicdn.com, p3-sign.douyinpic.com
