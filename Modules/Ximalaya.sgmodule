@@ -1,0 +1,9 @@
+#!name=sMao · 喜马拉雅 · 仅开屏
+#!desc=V1 试用。只处理开屏和开屏预加载素材，不拦截整站、播放器或激励请求。需 HTTPS 解密和 jq。
+#!version=1.0.1
+
+[Body Rewrite]
+http-response-jq ^https://adse(?:\.wsa)?\.ximalaya\.com/ting/(?:loading|preload|screen)(?:/ts-[0-9]+)?/?(?:\?|$) 'select(type == "object" and .ret == 0 and (.data | type) == "array") | . as $old | with_entries(if ((.key == "data" or .key == "adIds" or .key == "adTypes" or .key == "landingPageResDatas" or .key == "dataForVirtualAd") and (.value | type) == "array") then .value = [] elif (.key == "bidSlotList" and (.value | type) == "object") then .value = {} elif (.key == "totalPageCount" and (.value | type) == "number" and .value > 0) then .value = 0 else . end) | select(. != $old)'
+
+[MITM]
+hostname = %APPEND% adse.ximalaya.com, adse.wsa.ximalaya.com
