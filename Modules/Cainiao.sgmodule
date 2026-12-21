@@ -1,0 +1,9 @@
+#!name=sMao · 菜鸟 · 仅开屏
+#!desc=仅过滤带明确开屏标记的素材，保留设置页资源。需 HTTPS 解密和 jq。
+#!version=1.0.1
+
+[Body Rewrite]
+http-response-jq ^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.(?:nbnetflow\.)?ads(?:\.(?:show|batch\.show\.v2)\.cn)?(?:/[0-9]+(?:\.[0-9]+)*)?/?(?:\?|$) 'def splash: ((.materialContentMapper.adProperties.splashAdCategory? | strings | test("[^[:space:]]")) // false) and ((.materialId | tostring) != "39017") and ((.pitId | tostring) != "1329"); . as $root | if (try ((.data.result | type) == "array" and (.success != false) and (.isSuccess != false) and (.code == null or (.code | tostring) == "0" or (.code | tostring) == "200") and (.ret == null or ((.ret | type) == "array" and all(.ret[]; startswith("SUCCESS::"))))) catch false) then (try (.data.result |= map(select((try splash catch false) | not))) catch .) else . end | select(. != $root)'
+
+[MITM]
+hostname = %APPEND% netflow-mtop.cainiao.com
