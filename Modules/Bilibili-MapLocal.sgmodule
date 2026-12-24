@@ -1,0 +1,13 @@
+#!name=sMao · 哔哩哔哩 · 仅开屏（测试版）
+#!desc=1.2.0 测试版。仅开屏列表改为本地空响应。与 1.1.0 二选一，回退时停用本版并启用原版。
+#!version=1.2.0
+
+[Map Local]
+# 只返回空开屏列表，不设置长期展示间隔或拉取间隔。
+^https://app\.(?:bilibili\.com|biliapi\.net)(?::443)?/x/v2/splash/list/?(?:\?|$) data-type=base64 data="eyJjb2RlIjowLCJtZXNzYWdlIjoiT0siLCJ0dGwiOjEsImRhdGEiOnsibWF4X3RpbWUiOjAsInNob3ciOltdLCJsaXN0IjpbXSwicHJlbG9hZCI6W10sImV2ZW50X2xpc3QiOltdLCJrZWVwX2lkcyI6W10sInNwbGFzaF9yZXF1ZXN0X2lkIjoiIn19" status-code=200 header="Content-Type:application/json|Cache-Control:no-store"
+
+[Body Rewrite]
+http-response-jq ^https://app\.(?:bilibili\.com|biliapi\.net)(?::443)?/(?:x/v2/splash/(?:show|pull|brand/list|event/list2?)|(?:x/)?v2/splash/brand/config(?:/page)?)/?(?:\?|$) 'select(type == "object" and .code == 0 and (.data | type) == "object") | . as $old | .data |= with_entries(if ((.key == "show" or .key == "list" or .key == "preload" or .key == "event_list" or .key == "keep_ids") and (.value | type) == "array") then .value = [] elif (.key == "max_time" and (.value | type) == "number" and .value > 0) then .value = 0 else . end) | select(. != $old)'
+
+[MITM]
+hostname = %APPEND% app.bilibili.com, app.biliapi.net
