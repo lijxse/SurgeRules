@@ -1,6 +1,6 @@
 #!name=sMao · 菜鸟 · 仅开屏
-#!desc=1.2.0 补充菜鸟 mrCropper 图片及 show、mshow 开屏标记过滤。不新增解密主机。需 MITM 和重写，已缓存的素材可能仍会显示。
-#!version=1.2.0
+#!desc=1.3.0 精确处理菜鸟 553 开屏请求和预加载。需开启 MITM、重写和脚本。沿用原解密范围。
+#!version=1.3.0
 
 [Rule]
 # 仅在菜鸟广告网关尝试回落到 TCP，避免漏掉未被识别为 QUIC 的 UDP 流量。
@@ -17,9 +17,14 @@ AND,((URL-REGEX,"^https://p3-sign\.douyinpic\.com(?::443)?/tos-cn-p-0051(?:-ce)?
 # 只处理菜鸟自身网关的 FlyAd，不处理淘宝网关或其他 adx 请求。
 ^https://cn-acs\.m\.cainiao\.com(?::443)?/gw/mtop\.cainiao\.adx\.flyad\.getad\.cn(?:/[0-9]+(?:\.[0-9]+)*)?/?(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+[Script]
+# 同一 URL 还有非开屏请求。仅 POST 且唯一的 nbnetflow-pit 为 553 时返回空列表。
+# 依据 https://github.com/zjsunsun1-eng/loon-/tree/8479c6c88ea276d24be77c285f244a716ed0a962/development/case-studies/cainiao-hot-start-2026-12-24
+sMao-Cainiao-Splash-553 = type=http-request,pattern=^https://netflow-mtop\.cainiao\.com(?::443)?/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.show\.cn/1\.0/?(?:\?|$),requires-body=false,full-header-mode=true,timeout=1,script-path=https://raw.githubusercontent.com/lijxse/SurgeRules/2f8b402de5361ac6545cd6ad04cff49a184d923e/Modules/Scripts/Cainiao-Splash.js
+
 [Body Rewrite]
-# 保留原来的逐项过滤，设置页、无开屏标记的条目和错误响应不动。
-http-response-jq ^https://(?:netflow-mtop|cn-acs\.m)\.cainiao\.com(?::443)?/gw/mtop\.cainiao\.guoguo\.(?:(?:nbnetflow\.)?ads(?:\.(?:show|batch\.show\.v2)\.cn)?|nbnetflow\.ads\.(?:show|mshow(?:\.cn)?))(?:/[0-9]+(?:\.[0-9]+)*)?/?(?:\?|$) 'def splash: ((.materialContentMapper.adProperties.splashAdCategory? | strings | test("[^[:space:]]")) // false) and ((.materialId | tostring) != "39017") and ((.pitId | tostring) != "1329"); . as $root | if (try ((.data.result | type) == "array" and (.success != false) and (.isSuccess != false) and (.code == null or (.code | tostring) == "0" or (.code | tostring) == "200") and (.ret == null or ((.ret | type) == "array" and all(.ret[]; startswith("SUCCESS::"))))) catch false) then (try (.data.result |= map(select((try splash catch false) | not))) catch .) else . end | select(. != $root)'
+# 过滤开屏素材，保留设置页和缓存失效记录。仅关闭 1827 配置中开屏位 553 的拉取和预加载。
+http-response-jq ^https://(?:netflow-mtop|cn-acs\.m)\.cainiao\.com(?::443)?/gw/mtop\.cainiao\.guoguo\.(?:nbnetflow\.ads(?:\.(?:m?show|show\.login|batch\.show(?:\.v2)?)(?:\.cn)?)?|ads(?:\.(?:show|batch\.show\.v2)\.cn)?)(?:/[0-9]+(?:\.[0-9]+)*)?/?(?:\?|$) 'def ok: type == "object" and (.data | type) == "object" and .success != false and .isSuccess != false and (.code == null or (.code | tostring) == "0" or (.code | tostring) == "200") and (.ret == null or ((.ret | type) == "array" and all(.ret[]; startswith("SUCCESS::")))); def clean($slot): if type != "object" or (.materialId | tostring) == "39017" or (.materialContentMapper | type) != "object" then . else ((.pitId // $slot) | tostring) as $pid | .materialContentMapper as $m | if $pid == "1329" or $m.adxContentTag == "invalid_preloaded_ads" or ($m | has("cachedControlDtoList") or has("invalidCachedAdIds")) then . elif $pid == "553" and ($m.forbidSplashAdInfo | type) == "object" and ($m.forbidSplashAdInfo | has("forbid")) then .materialContentMapper.forbidSplashAdInfo.forbid |= (if . == "false" then "true" elif . == false then true else . end) elif ($m.adProperties.splashAdCategory? | if type == "string" then test("[^[:space:]]") else false end) or ($pid == "553" and ($m.class == "com.cainiao.adx.api.domain.response.FlyAd" or (($m.templateCode // "") | test("splash|preload_cn_";"i")) or ($m.adProperties.splashAdCategory? | type) == "number")) then empty else . end end; def disable: if type == "object" and .class == "com.cainiao.adx.api.domain.response.ExtPidResult$ExtPidRule" and (.appId | tostring) == "2" and (.pitId | tostring) == "553" and (.requestTiming == "ALWAYS" or .requestTiming == "NEVER") and ([.openSdkDirectRequest,.openServerBiddingRealtimeRequest,.openServerBiddingPreloadRequest] | all(. == "true" or . == "false" or type == "boolean")) then .requestTiming = "NEVER" | (.openSdkDirectRequest,.openServerBiddingRealtimeRequest,.openServerBiddingPreloadRequest) |= (if type == "boolean" then false else "false" end) else . end; def config: if type == "object" and (.pitId | tostring) == "1827" and .materialContentMapper["553"].class == "com.cainiao.adx.api.domain.response.ExtPidResult" and (.materialContentMapper["553"].extPidRuleConfig | type) == "array" then .materialContentMapper["553"].extPidRuleConfig |= map(disable) else . end; . as $root | try ( select(ok) | if (.data.result | type) == "array" then .data.result |= map(clean(null)) elif (.data.result | type) == "object" and (.data.result["553"] | type) == "array" then .data.result["553"] |= map(clean("553")) else . end | if (.data["553"] | type) == "array" then .data["553"] |= map(clean("553")) else . end | if .api == "mtop.cainiao.guoguo.nbnetflow.ads.mshow.cn" and (.data["1827"] | type) == "array" then .data["1827"] |= map(config) else . end | select(. != $root) ) catch empty'
 
 [MITM]
 hostname = %APPEND% netflow-mtop.cainiao.com, cn-acs.m.cainiao.com, a1.alibabausercontent.com, ossgw.alicdn.com, p3-sign.douyinpic.com
