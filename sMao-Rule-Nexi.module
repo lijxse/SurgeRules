@@ -3,6 +3,13 @@
 
 [Rule]
 
+# Pornhub
+DOMAIN-SUFFIX,pornhub.com,Telegram 六地 Smart
+DOMAIN-SUFFIX,pornhub.org,Telegram 六地 Smart
+DOMAIN-SUFFIX,pornhubpremium.com,Telegram 六地 Smart
+DOMAIN-SUFFIX,phncdn.com,Telegram 六地 Smart
+DOMAIN-SUFFIX,phprcdn.com,Telegram 六地 Smart
+
 # AI组
 
 DOMAIN-SUFFIX,anthropic.com,AI
