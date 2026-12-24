@@ -1,9 +1,9 @@
 #!name=sMao · 哔哩哔哩 · 仅开屏
-#!desc=仅清理开屏及品牌开屏接口的展示和预载列表。需 HTTPS 解密和 jq。
-#!version=1.0.1
+#!desc=1.1.0 仅处理开屏排期、预载及保留列表。需 MITM 和重写。
+#!version=1.1.0
 
 [Body Rewrite]
-http-response-jq ^https://app\.(?:bilibili\.com|biliapi\.net)/(?:x/v2/splash/(?:show|list|brand/list|event/list2)|(?:x/)?v2/splash/brand/config(?:/page)?)/?(?:\?|$) 'select(type == "object" and .code == 0 and (.data | type) == "object") | . as $old | .data |= with_entries(if ((.key == "show" or .key == "list" or .key == "preload" or .key == "event_list") and (.value | type) == "array") then .value = [] else . end) | select(. != $old)'
+http-response-jq ^https://app\.(?:bilibili\.com|biliapi\.net)(?::443)?/(?:x/v2/splash/(?:show|list|pull|brand/list|event/list2?)|(?:x/)?v2/splash/brand/config(?:/page)?)/?(?:\?|$) 'select(type == "object" and .code == 0 and (.data | type) == "object") | . as $old | .data |= with_entries(if ((.key == "show" or .key == "list" or .key == "preload" or .key == "event_list" or .key == "keep_ids") and (.value | type) == "array") then .value = [] elif (.key == "max_time" and (.value | type) == "number" and .value > 0) then .value = 0 else . end) | select(. != $old)'
 
 [MITM]
 hostname = %APPEND% app.bilibili.com, app.biliapi.net
