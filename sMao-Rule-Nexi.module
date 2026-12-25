@@ -24,6 +24,9 @@ DOMAIN-SUFFIX,notebooklm.google.com,AI
 DOMAIN,openrouter.ai,AI
 DOMAIN,api.openrouter.ai,AI
 
+# Muse AI
+RULE-SET,https://raw.githubusercontent.com/HotKids/Rules/master/Surge/RULE-SET/Muse.list,AI
+
 DOMAIN-SUFFIX,diabrowser.engineering,AI
 
 PROCESS-NAME,Typeless Helper,AI
