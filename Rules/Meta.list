@@ -1,0 +1,108 @@
+# Meta services for Surge
+# Keep the dedicated Muse module above this set, including its shared login hosts.
+# References: https://github.com/v2fly/domain-list-community/blob/master/data/meta
+# https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Facebook
+
+# Meta, accounts, AI and business
+DOMAIN-SUFFIX,meta.com
+DOMAIN-SUFFIX,atmeta.com
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,metaaiusercontent.com
+DOMAIN-SUFFIX,llama.com
+DOMAIN-SUFFIX,vibes.ai
+DOMAIN-SUFFIX,workplace.com
+DOMAIN-SUFFIX,workplaceusecases.com
+DOMAIN-SUFFIX,facebookwork.com
+DOMAIN-SUFFIX,fbworkmail.com
+DOMAIN-SUFFIX,accountkit.com
+DOMAIN-SUFFIX,metacareers.com
+
+# Facebook, Graph API, developer and business services
+DOMAIN-SUFFIX,facebook.com
+DOMAIN-SUFFIX,facebook.net
+DOMAIN-SUFFIX,facebook.org
+DOMAIN-SUFFIX,facebook.br
+DOMAIN-SUFFIX,facebook.ca
+DOMAIN-SUFFIX,facebook.cc
+DOMAIN-SUFFIX,facebook.hu
+DOMAIN-SUFFIX,facebook.in
+DOMAIN-SUFFIX,facebook.nl
+DOMAIN-SUFFIX,facebook.se
+DOMAIN-SUFFIX,facebook.tv
+DOMAIN-SUFFIX,facebook.us
+DOMAIN-SUFFIX,fb.com
+DOMAIN-SUFFIX,fb.me
+DOMAIN-SUFFIX,fb.gg
+DOMAIN-SUFFIX,fb.watch
+DOMAIN-SUFFIX,fbwat.ch
+DOMAIN-SUFFIX,fb.careers
+DOMAIN-SUFFIX,fburl.com
+DOMAIN-SUFFIX,fbmessenger.com
+DOMAIN-SUFFIX,facebookmail.com
+DOMAIN-SUFFIX,facebookemail.com
+DOMAIN-SUFFIX,facebookads.com
+DOMAIN-SUFFIX,facebookbrand.com
+DOMAIN-SUFFIX,facebookblueprint.net
+DOMAIN-SUFFIX,facebookconnect.com
+DOMAIN-SUFFIX,facebookmarketingpartners.com
+DOMAIN-SUFFIX,facebookpay.com
+DOMAIN-SUFFIX,facebookportal.com
+DOMAIN-SUFFIX,facebookinc.com
+DOMAIN-SUFFIX,facebook-hardware.com
+DOMAIN-SUFFIX,aboutfacebook.com
+DOMAIN-SUFFIX,fbmarketing.com
+DOMAIN-SUFFIX,fbrell.com
+DOMAIN-SUFFIX,f8.com
+DOMAIN-SUFFIX,ogp.me
+DOMAIN-SUFFIX,freebasics.com
+DOMAIN-SUFFIX,freebasics.net
+DOMAIN-SUFFIX,internet.org
+
+# Media, downloads and network infrastructure
+DOMAIN-SUFFIX,fbcdn.net
+DOMAIN-SUFFIX,fbcdn.com
+DOMAIN-SUFFIX,fbsbx.com
+DOMAIN-SUFFIX,fbsbx.net
+DOMAIN-SUFFIX,tfbnw.net
+DOMAIN,fbcdn-a.akamaihd.net
+
+# Instagram and Threads
+DOMAIN-SUFFIX,instagram.com
+DOMAIN-SUFFIX,instagr.am
+DOMAIN-SUFFIX,cdninstagram.com
+DOMAIN-SUFFIX,ig.me
+DOMAIN-SUFFIX,igcdn.com
+DOMAIN-SUFFIX,igsonar.com
+DOMAIN-SUFFIX,igtv.com
+DOMAIN-SUFFIX,instagram-brand.com
+DOMAIN-SUFFIX,instagram-engineering.com
+DOMAIN-SUFFIX,instagram-press.com
+DOMAIN-SUFFIX,instagrampartners.com
+DOMAIN-SUFFIX,threads.com
+DOMAIN-SUFFIX,threads.net
+DOMAIN-SUFFIX,facebookthreads.net
+
+# Messenger and WhatsApp
+DOMAIN-SUFFIX,messenger.com
+DOMAIN-SUFFIX,messengerdevelopers.com
+DOMAIN-SUFFIX,m.me
+DOMAIN-SUFFIX,whatsapp.com
+DOMAIN-SUFFIX,whatsapp.net
+DOMAIN-SUFFIX,whatsapp.biz
+DOMAIN-SUFFIX,whatsapp.org
+DOMAIN-SUFFIX,whatsappbrand.com
+DOMAIN-SUFFIX,wa.me
+
+# Quest, Horizon and Oculus
+DOMAIN-SUFFIX,oculus.com
+DOMAIN-SUFFIX,oculuscdn.com
+DOMAIN-SUFFIX,oculusvr.com
+DOMAIN-SUFFIX,ocul.us
+DOMAIN-SUFFIX,oculusforbusiness.com
+DOMAIN-SUFFIX,oculusconnect.com
+DOMAIN-SUFFIX,oculusrift.com
+DOMAIN-SUFFIX,oculusbrand.com
+DOMAIN-SUFFIX,oculusblog.com
+
+# Meta network, including IP-only connections. Avoid extra DNS lookups.
+IP-ASN,32934,no-resolve
