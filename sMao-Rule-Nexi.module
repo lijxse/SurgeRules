@@ -25,7 +25,7 @@ DOMAIN,openrouter.ai,AI
 DOMAIN,api.openrouter.ai,AI
 
 # Muse AI
-RULE-SET,https://raw.githubusercontent.com/HotKids/Rules/master/Surge/RULE-SET/Muse.list,AI
+RULE-SET,https://raw.githubusercontent.com/HotKids/Rules/master/Surge/RULE-SET/Muse.list,MuseAI
 
 DOMAIN-SUFFIX,diabrowser.engineering,AI
 
